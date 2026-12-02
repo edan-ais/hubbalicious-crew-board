@@ -35,7 +35,7 @@ For Edan, who is wiring this up for real. Written from the working template at h
 - **Header.** The real Hubbalicious Sweet Shoppe logo (from hubbalicious.com), the page title ("Crew Board" or "Back of House"), a one-line description, and a link to the other tablet's view. The gumball icon is the favicon and home-screen icon.
 - **Need a manager button.** Red pill, top right of the header. See section 8.
 - **Clock in (left, green) and Clock out (right, grey until someone is in).** See section 3.
-- **Tabs, in order:** Dashboard, Tasks & Music, Opening & Closing Checklist, Crew, Handbook. David set this order and these names.
+- **Tabs, in order:** Dashboard, Supplies needed, Tasks & Music, Opening & Closing Checklist, Crew, Handbook. David set this order and these names.
 - **Footer.** "You're on camera. Store cameras are recording in this area." It is the only disclosure in the app. David asked for all demo language to come out and for this camera notice to replace it.
 
 **Why the top-right button.** David wanted it where staff look without hunting. The header is shared by every tab, so one button covers every screen.
@@ -207,6 +207,20 @@ Ten sections plus an overview and a closing list of open questions for David and
 | `img/` | Logo and gumball icon |
 | `README.md` | Short overview and design notes |
 | `SPEC.md` | Pointer to this README |
+
+## 14. Supplies needed tab (added December 2026)
+
+**Concept.** David (2026-12-01): staff need a place to flag supplies the store ran out of, so they land on Kristen's grocery (Smart & Final) list. It sits between Dashboard and Tasks & Music on the front-of-house tablet. The back-of-house tablet keeps its two tabs.
+
+**How it works.**
+
+- **POS-style picker.** Category pills (Cups & paper, Cones, Syrups & toppings, Cleaning) with big tappable picture tiles, one icon per item, modeled on the point-of-sale layout. The starting item list comes from Kristen's Smart & Final receipts (Sept-Nov 2026) plus David's basics: 20 oz cups, cup lids, spoons, napkins, paper towels, toilet paper, register paper; waffle and sugar cones; Torani syrup and whipped cream; bleach/cleaner. Item icons are emoji for now; real product photos can replace them tile by tile.
+- **Custom item.** A type-in box ("Something else?") adds anything not on a tile.
+- **Attribution.** Clock-in is required, matching section 4: no anonymous reports. Each list line shows who reported it and when. Duplicates of an open item are refused.
+- **Kristen's grocery list.** The bottom half of the tab is the list itself, newest first. Kristen (clocked in with her code) marks items "Got it" / "Put back". Everyone else sees needed/got-it status only.
+- **Submitted to manager; Scout notified.** David's rule: when supplies are submitted, Scout gets notified and Scout and Kristen work the list together. In the template the list lives in the tablet's localStorage (key `hcb-v1`, field `supplies`), same as tasks and ideas, so the notification and Kristen seeing the list on her own device are backend-phase wiring (section 9): on submit, send the new item to Scout (notification only; Scout has no authority over app changes) and sync the list to Kristen's view.
+
+**Wiring note.** Real deployment needs the list stored server-side so the front tablet, Kristen's phone and Scout all see the same list, plus the Scout notification on each new item and an alert option when something urgent (e.g. register paper) runs out mid-shift.
 
 ## Appendix: earlier design notes (not built yet)
 
